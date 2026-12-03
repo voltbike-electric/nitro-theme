@@ -31,7 +31,7 @@
       
       const playlistId_current = playlistIds[pageHandle];
       
-      const maxResults = 100;
+      const maxResults = 50;
       const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=${playlistId_current}&key=${apiKey}`;
       fetch(url)
         .then(response => response.json())
