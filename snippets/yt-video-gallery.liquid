@@ -47,7 +47,13 @@
                 const videoId = item.snippet.resourceId.videoId;
                 const videoTitle = item.snippet.title;
                 const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
-                const videoThumbUrl = item.snippet.thumbnails.high.url;
+                
+                const videoThumbUrl =
+                  item.snippet.thumbnails?.high?.url ||
+                  item.snippet.thumbnails?.medium?.url ||
+                  item.snippet.thumbnails?.default?.url ||
+                '';
+                
                 const videoViews = videoDetail.viewCount;
                 const uploadDate = videoDetail.uploadDate;
                 const relativeTime = timeAgo(uploadDate);
