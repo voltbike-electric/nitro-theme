@@ -32,8 +32,7 @@
       const playlistId_current = playlistIds[pageHandle];
       
       const maxResults = 100;
-      //const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=${playlistId_current}&key=${apiKey}`;
-      const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=PLphZ2wNQLicCbHuh6Kr4dp6SXglyiGOim&key=${apiKey}`;
+      const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=${playlistId_current}&key=${apiKey}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
