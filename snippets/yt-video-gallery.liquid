@@ -33,7 +33,7 @@
       
       const maxResults = 100;
       //const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=${playlistId_current}&key=${apiKey}`;
-      const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=$PLphZ2wNQLicBPCSS_xbfOX-WyHc1efK0p&key=${apiKey}`;
+      const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${maxResults}&playlistId=PLphZ2wNQLicBPCSS_xbfOX-WyHc1efK0p&key=${apiKey}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
