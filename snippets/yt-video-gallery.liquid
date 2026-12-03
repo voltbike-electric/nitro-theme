@@ -38,8 +38,24 @@
       console.log('Playlist ID:', playlistId_current);
       console.log('YouTube API URL:', url);
 
-      fetch(url)
-        .then(response => response.json())
+ 
+
+fetch(url)
+  .then(async response => {
+    const data = await response.json();
+
+    console.log('YouTube API status:', response.status);
+    console.log('YouTube API response:', data);
+
+    if (!response.ok) {
+      throw new Error(
+        data.error?.message || 'YouTube API request failed'
+      );
+    }
+
+    return data;
+  })
+
         .then(data => {
           if (data.items) {
             const videoIds = data.items.map(item => item.snippet.resourceId.videoId);
