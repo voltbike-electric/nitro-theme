@@ -72,6 +72,26 @@
             "color_scheme": "inverse"
           }
         },
+        "slide_NTKQ7B": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide-outback-santa-redhead-03-closest.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "VoltBike Outback",
+            "heading_size": "hxl",
+            "subheading": "Full suspension, built for trail and city",
+            "slide_content": "<ul><li>Bafang 500W motor (750W peak)</li><li>Torque or Cadence Sensor Options</li><li>RockShox rear shock for a smooth ride</li><li>Two frame sizes, for riders from 5'3\"up<br/><br/></li></ul>",
+            "expiry_date": "",
+            "button_label": "Shop the Outback",
+            "link": "shopify://collections/outback",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-left",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "inverse"
+          }
+        },
         "slide_qFKx4G": {
           "type": "slide",
           "disabled": true,
@@ -98,6 +118,7 @@
         "slide_TgWykU",
         "slide_xCqMzc",
         "slide_C6cYzf",
+        "slide_NTKQ7B",
         "slide_qFKx4G"
       ],
       "custom_css": [
