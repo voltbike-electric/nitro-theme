@@ -15,13 +15,13 @@
         "slide_TgWykU": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/home_bf_3.jpg",
+            "image": "shopify://shop_images/slide-trio-v2-grey-snowy-promenade-01.jpg",
             "image_overlay_opacity": 0,
-            "heading": "<strong>Black Friday Week</strong>",
+            "heading": "<strong>Cruisin' Into Christmas Sale</strong>",
             "heading_size": "hxxl",
             "subheading": "<strong>OUR BEST SALE OF THE YEAR</strong>",
-            "slide_content": "<ul><li>Two FREE accessories with each bike. [up to C$140 value]</li><li>Save $100 when you purchase two ebikes</li><li>Save up to C$450 on select door-crashers</li><li>$99 Battery Upgrade to 25Ah on Select Models</li></ul>",
-            "expiry_date": "Sale ends December 6th",
+            "slide_content": "<ul><li>Two FREE accessories with each bike. [up to C$140 value]</li><li>Save $100 when you purchase two ebikes</li><li>Save up to C$450 on select door-crashers</li><li>Big savings on Accessory Bundles</li></ul>",
+            "expiry_date": "Sale ends December 27th",
             "button_label": "See All Deals",
             "link": "shopify://pages/sale",
             "button_style_secondary": false,
