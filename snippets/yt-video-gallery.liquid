@@ -199,6 +199,29 @@
       font-size: 32px;
     }
   }
+
+
+/* Video thumbnail hover effect */
+.yt-playlist__container li:hover {
+  background-color: #000;
+  transition: background-color 0.3s ease;
+}
+
+/* Change video title to white on hover */
+.yt-playlist__container li:hover .yt-video__title {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+/* Keep video metadata readable */
+.yt-playlist__container li:hover .yt-video__metafields,
+.yt-playlist__container li:hover .yt-video__views,
+.yt-playlist__container li:hover .yt-video__date {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+
 </style>
 
 <script>
