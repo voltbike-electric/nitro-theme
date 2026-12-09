@@ -1,3 +1,490 @@
+
+{{ 'yt-gallery.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width">
+
+  {%- if page.handle == 'support-videos' -%}
+    <h1 class="main-page-title page-title h0 scroll-trigger animate--fade-in">
+      Support Videos
+    </h1>
+    <p style="max-width: 75ch;">
+      Most of the components on VoltBike ebikes are easily replaceable and most of our members are able to perform
+      repairs in a home environment. Take a look at our How-To Video gallery. This should help you with replacing the
+      components on your VoltBike.
+    </p>
+
+  {%- elsif page.handle == 'customer-videos' -%}
+    <h1 class="main-page-title page-title h0 scroll-trigger animate--fade-in">
+      Customer Videos
+    </h1>
+    <p style="max-width: 75ch;">
+      The increasing size of our community stands as a testament to the enthusiasm our customers feel when owning a
+      VoltBike. Take a look at the authentic videos below, created by real customers showcasing their electric bikes.
+      Interested in having your homemade VoltBike video featured here? Simply email us the link, and we'll be delighted
+      to add it.
+    </p>
+  {%- endif -%}
+
+  <!-- Video Search -->
+  <div class="yt-gallery-search">
+    <input
+      type="search"
+      id="yt-video-search"
+      placeholder="Search videos..."
+      aria-label="Search videos"
+    />
+    <span id="yt-video-count"></span>
+  </div>
+
+  <!-- Video Gallery -->
+  <ul id="yt_playlist" class="yt-playlist__container"></ul>
+
+  <p id="yt-no-results" style="display:none;">
+    No videos found. Try another search.
+  </p>
+
+</div>
+
+<!-- Video Modal -->
+<div id="yt-video-modal" class="yt-modal" aria-hidden="true">
+  <div class="yt-modal__overlay"></div>
+
+  <div
+    class="yt-modal__content"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Video playback"
+  >
+    <button
+      type="button"
+      class="yt-modal__close"
+      aria-label="Close video"
+    >&times;</button>
+
+    <div class="yt-modal__player">
+      <iframe
+        id="yt-modal-iframe"
+        src=""
+        title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <h3 id="yt-modal-title"></h3>
+  </div>
+</div>
+
+<style>
+  /* Search */
+  .yt-gallery-search {
+    margin: 30px 0;
+    max-width: 500px;
+  }
+
+  .yt-gallery-search input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  #yt-video-count {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #777;
+  }
+
+  #yt-no-results {
+    padding: 30px 0;
+    text-align: center;
+  }
+
+  /* Make gallery items clickable */
+  .yt-playlist__container li {
+    cursor: pointer;
+  }
+
+  .yt-playlist__container li a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Modal */
+  .yt-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .yt-modal.is-open {
+    display: flex;
+  }
+
+  .yt-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+  }
+
+  .yt-modal__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  .yt-modal__close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .yt-modal__player {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .yt-modal__player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .yt-modal__content h3 {
+    margin: 15px 0 5px;
+    font-size: 18px;
+  }
+
+  body.yt-modal-open {
+    overflow: hidden;
+  }
+
+  @media (max-width: 600px) {
+    .yt-modal {
+      padding: 12px;
+    }
+
+    .yt-modal__content {
+      padding: 10px;
+    }
+
+    .yt-modal__close {
+      top: -40px;
+      font-size: 32px;
+    }
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const apiKey = 'AIzaSyD3SuV-W6L5KJI3H18XOND30XZcJi7J2wY';
+
+  const pageHandle = '{{ page.handle }}';
+
+  const playlistIds = {
+    'support-videos': 'PLphZ2wNQLicCbHuh6Kr4dp6SXglyiGOim',
+    'customer-videos': 'PLphZ2wNQLicBPCSS_xbfOX-WyHc1efK0p'
+  };
+
+  const playlistId = playlistIds[pageHandle];
+
+  const playlistElement = document.getElementById('yt_playlist');
+  const searchInput = document.getElementById('yt-video-search');
+  const videoCount = document.getElementById('yt-video-count');
+  const noResults = document.getElementById('yt-no-results');
+
+  const modal = document.getElementById('yt-video-modal');
+  const modalIframe = document.getElementById('yt-modal-iframe');
+  const modalTitle = document.getElementById('yt-modal-title');
+  const closeButton = document.querySelector('.yt-modal__close');
+  const modalOverlay = document.querySelector('.yt-modal__overlay');
+
+  let allVideos = [];
+
+  if (!playlistId) return;
+
+  // Fetch playlist videos
+  async function loadVideos() {
+    try {
+
+      const playlistUrl =
+        `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${playlistId}&key=${apiKey}`;
+
+      const response = await fetch(playlistUrl);
+      const data = await response.json();
+
+      if (!data.items || !data.items.length) return;
+
+      const videoIds = data.items
+        .map(item => item.snippet.resourceId.videoId)
+        .filter(Boolean);
+
+      const details = await fetchVideoDetails(videoIds);
+
+      // Build video objects
+      allVideos = data.items
+        .map(item => {
+
+          const videoId = item.snippet.resourceId.videoId;
+
+          const detail = details.find(
+            video => video.videoId === videoId
+          );
+
+          if (
+            item.snippet.title === 'Private video' ||
+            item.snippet.title === 'Deleted video' ||
+            !item.snippet.thumbnails?.high ||
+            !detail
+          ) {
+            return null;
+          }
+
+          return {
+            id: videoId,
+            title: item.snippet.title,
+            description: item.snippet.description || '',
+            thumbnail:
+              item.snippet.thumbnails.high.url ||
+              item.snippet.thumbnails.medium?.url,
+            views: Number(detail.viewCount || 0),
+            publishedAt: new Date(detail.uploadDate)
+          };
+
+        })
+        .filter(Boolean);
+
+      // Sort newest videos first
+      allVideos.sort(
+        (a, b) => b.publishedAt - a.publishedAt
+      );
+
+      renderVideos(allVideos);
+
+    } catch (error) {
+      console.error('Error loading YouTube videos:', error);
+      playlistElement.innerHTML =
+        '<li>Unable to load videos. Please try again later.</li>';
+    }
+  }
+
+  // Fetch video details
+  async function fetchVideoDetails(videoIds) {
+
+    const ids = videoIds.join(',');
+
+    const apiUrl =
+      `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${ids}&key=${apiKey}`;
+
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+
+    if (!data.items) return [];
+
+    return data.items.map(video => ({
+      videoId: video.id,
+      viewCount: video.statistics?.viewCount || 0,
+      uploadDate: video.snippet.publishedAt
+    }));
+  }
+
+  // Render gallery
+  function renderVideos(videos) {
+
+    playlistElement.innerHTML = '';
+
+    videos.forEach(video => {
+
+      const relativeTime = timeAgo(video.publishedAt);
+
+      const videoEntry = document.createElement('li');
+
+      const videoLink = document.createElement('a');
+      videoLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+      videoLink.className = 'yt-video-link';
+      videoLink.setAttribute('aria-label', `Play ${video.title}`);
+
+      const thumb = document.createElement('div');
+      thumb.className = 'yt-video__thumb';
+
+      const image = document.createElement('img');
+      image.src = video.thumbnail;
+      image.alt = video.title;
+      image.loading = 'lazy';
+
+      thumb.appendChild(image);
+
+      const title = document.createElement('span');
+      title.className = 'yt-video__title';
+      title.textContent = video.title;
+
+      const meta = document.createElement('div');
+      meta.className = 'yt-video__metafields';
+
+      const views = document.createElement('span');
+      views.className = 'yt-video__views';
+      views.textContent = `${Number(video.views).toLocaleString()} views`;
+
+      const date = document.createElement('span');
+      date.className = 'yt-video__date';
+      date.textContent = ` • ${relativeTime}`;
+
+      meta.appendChild(views);
+      meta.appendChild(date);
+
+      videoLink.appendChild(thumb);
+      videoLink.appendChild(title);
+      videoLink.appendChild(meta);
+
+      videoEntry.appendChild(videoLink);
+
+      // Open video in modal
+      videoLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        openModal(video.id, video.title);
+      });
+
+      playlistElement.appendChild(videoEntry);
+
+    });
+
+    videoCount.textContent =
+      `${videos.length} video${videos.length !== 1 ? 's' : ''}`;
+
+    noResults.style.display =
+      videos.length ? 'none' : 'block';
+
+  }
+
+  // Search videos
+  searchInput.addEventListener('input', function () {
+
+    const searchTerm = this.value.trim().toLowerCase();
+
+    const filteredVideos = allVideos.filter(video => {
+
+      return (
+        video.title.toLowerCase().includes(searchTerm) ||
+        video.description.toLowerCase().includes(searchTerm)
+      );
+
+    });
+
+    renderVideos(filteredVideos);
+
+  });
+
+  // Open modal
+  function openModal(videoId, title) {
+
+    modalIframe.src =
+      `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+
+    modalTitle.textContent = title;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+
+    document.body.classList.add('yt-modal-open');
+
+    closeButton.focus();
+
+  }
+
+  // Close modal and stop playback
+  function closeModal() {
+
+    modalIframe.src = '';
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+
+    document.body.classList.remove('yt-modal-open');
+
+  }
+
+  closeButton.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', closeModal);
+
+  // Close modal with ESC
+  document.addEventListener('keydown', function (event) {
+
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+
+  });
+
+  // Relative date
+  function timeAgo(dateParam) {
+
+    const date = new Date(dateParam);
+    const seconds = Math.floor((new Date() - date) / 1000);
+
+    if (seconds < 60) return 'Just now';
+
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes} minute${minutes !== 1 ? 's' : ''} ago`;
+
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
+
+    const days = Math.floor(hours / 24);
+    if (days < 7) return `${days} day${days !== 1 ? 's' : ''} ago`;
+
+    const weeks = Math.floor(days / 7);
+    if (weeks < 5) return `${weeks} week${weeks !== 1 ? 's' : ''} ago`;
+
+    const months = Math.floor(days / 30.4);
+    if (months < 12) return `${months} month${months !== 1 ? 's' : ''} ago`;
+
+    const years = Math.floor(days / 365.25);
+    return `${years} year${years !== 1 ? 's' : ''} ago`;
+
+  }
+
+  loadVideos();
+
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 {{ 'yt-gallery.css' | asset_url | stylesheet_tag }}
 
 <div class="page-width">
