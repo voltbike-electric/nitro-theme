@@ -55,6 +55,7 @@
 .yt-video__title {
   margin-top: 10px;
   display: block;
+  font-weight: bold;
 }
 
 .yt-video__metafields {
