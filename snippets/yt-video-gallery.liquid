@@ -415,29 +415,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
   }
 
+ 
   // Close modal and stop playback
   function closeModal() {
-
     modalIframe.src = '';
 
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
 
     document.body.classList.remove('yt-modal-open');
-
   }
 
+  // Close when clicking anywhere outside the modal content
+  modal.addEventListener('click', function(event) {
+    if (!event.target.closest('.yt-modal__content')) {
+      closeModal();
+    }
+  });
+
+  // Close button
   closeButton.addEventListener('click', closeModal);
-  modalOverlay.addEventListener('click', closeModal);
 
-  // Close modal with ESC
-  document.addEventListener('keydown', function (event) {
-
+  // Close with ESC key
+  document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape' && modal.classList.contains('is-open')) {
       closeModal();
     }
-
   });
+
 
   // Relative date
   function timeAgo(dateParam) {
