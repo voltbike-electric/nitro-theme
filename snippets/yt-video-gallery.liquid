@@ -248,7 +248,6 @@ document.addEventListener('DOMContentLoaded', function () {
         .map(item => item.snippet.resourceId.videoId)
         .filter(Boolean);
 
-          
       const details = await fetchVideoDetails(videoIds);
 
       // Build video objects
