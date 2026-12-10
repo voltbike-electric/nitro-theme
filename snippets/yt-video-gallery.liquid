@@ -248,17 +248,22 @@ document.addEventListener('DOMContentLoaded', function () {
         .map(item => item.snippet.resourceId.videoId)
         .filter(Boolean);
 
-      const details = await fetchVideoDetails(videoIds);
+     
+      
+    const details = detailBatches.flat();
 
-      // Build video objects
-      allVideos = data.items
-        .map(item => {
+// Create a lookup map for video details
+const detailsMap = new Map(
+  details.map(video => [video.videoId, video])
+);
 
-          const videoId = item.snippet.resourceId.videoId;
+// Build video objects
+allVideos = allPlaylistItems
+  .map(item => {
 
-          const detail = details.find(
-            video => video.videoId === videoId
-          );
+    const videoId = item.snippet.resourceId.videoId;
+
+    const detail = detailsMap.get(videoId);
 
           if (
             item.snippet.title === 'Private video' ||
