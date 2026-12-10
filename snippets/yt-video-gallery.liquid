@@ -342,13 +342,6 @@ async function loadVideos() {
       (a, b) => b.publishedAt - a.publishedAt
     );
 
-    console.log('Total gallery videos:', allVideos.length);
-
-    console.log(
-      'Target video in gallery:',
-      allVideos.some(video => video.id === targetVideoId)
-    );
-
     renderVideos(allVideos);
 
   } catch (error) {
