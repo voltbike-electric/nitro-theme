@@ -250,6 +250,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const details = await fetchVideoDetails(videoIds);
 
+      
+      const targetVideoId = 'eKI0IzeYCZg';
+
+console.log('--- VIDEO DIAGNOSTICS ---');
+
+console.log(
+  'Playlist contains video:',
+  allPlaylistItems.some(
+    item => item.snippet.resourceId.videoId === targetVideoId
+  )
+);
+
+console.log(
+  'Video details returned:',
+  details.some(
+    video => video.videoId === targetVideoId
+  )
+);
+
+console.log(
+  'Playlist item:',
+  allPlaylistItems.find(
+    item => item.snippet.resourceId.videoId === targetVideoId
+  )
+);
+
+console.log(
+  'Video details:',
+  details.find(
+    video => video.videoId === targetVideoId
+  )
+);
+
+      
       // Build video objects
       allVideos = data.items
         .map(item => {
