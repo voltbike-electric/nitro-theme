@@ -233,71 +233,134 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!playlistId) return;
 
   // Fetch playlist videos
-  async function loadVideos() {
-    try {
 
-      const playlistUrl =
+async function loadVideos() {
+  try {
+
+    let allPlaylistItems = [];
+    let nextPageToken = '';
+
+    // Retrieve all playlist pages
+    do {
+      let playlistUrl =
         `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${playlistId}&key=${apiKey}`;
+
+      if (nextPageToken) {
+        playlistUrl += `&pageToken=${nextPageToken}`;
+      }
 
       const response = await fetch(playlistUrl);
       const data = await response.json();
 
-      if (!data.items || !data.items.length) return;
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'YouTube API error');
+      }
 
-      const videoIds = data.items
-        .map(item => item.snippet.resourceId.videoId)
-        .filter(Boolean);
+      allPlaylistItems = allPlaylistItems.concat(data.items || []);
+      nextPageToken = data.nextPageToken || '';
 
-      const details = await fetchVideoDetails(videoIds);  
+    } while (nextPageToken);
 
-      
-      // Build video objects
-      allVideos = data.items
-        .map(item => {
+    const videoIds = allPlaylistItems
+      .map(item => item.snippet.resourceId.videoId)
+      .filter(Boolean);
 
-          const videoId = item.snippet.resourceId.videoId;
+    // Retrieve video details in batches
+    const detailBatches = [];
 
-          const detail = details.find(
-            video => video.videoId === videoId
-          );
-
-          if (
-            item.snippet.title === 'Private video' ||
-            item.snippet.title === 'Deleted video' ||
-            !item.snippet.thumbnails?.high ||
-            !detail
-          ) {
-            return null;
-          }
-
-          return {
-            id: videoId,
-            title: item.snippet.title,
-            description: item.snippet.description || '',
-            thumbnail:
-              item.snippet.thumbnails.high.url ||
-              item.snippet.thumbnails.medium?.url,
-            views: Number(detail.viewCount || 0),
-            publishedAt: new Date(detail.uploadDate)
-          };
-
-        })
-        .filter(Boolean);
-
-      // Sort newest videos first
-      allVideos.sort(
-        (a, b) => b.publishedAt - a.publishedAt
+    for (let i = 0; i < videoIds.length; i += 50) {
+      detailBatches.push(
+        await fetchVideoDetails(videoIds.slice(i, i + 50))
       );
-
-      renderVideos(allVideos);
-
-    } catch (error) {
-      console.error('Error loading YouTube videos:', error);
-      playlistElement.innerHTML =
-        '<li>Unable to load videos. Please try again later.</li>';
     }
-  }
 
+    const details = detailBatches.flat();
+
+    // Diagnostic checks
+    const targetVideoId = 'eKI0IzeYCZg';
+
+    console.log('--- VIDEO DIAGNOSTICS ---');
+
+    console.log(
+      'Playlist contains video:',
+      allPlaylistItems.some(
+        item => item.snippet.resourceId.videoId === targetVideoId
+      )
+    );
+
+    console.log(
+      'Video details returned:',
+      details.some(video => video.videoId === targetVideoId)
+    );
+
+    console.log(
+      'Total playlist entries:',
+      allPlaylistItems.length
+    );
+
+    console.log(
+      'Total video details:',
+      details.length
+    );
+
+    // Match video details
+    const detailsMap = new Map(
+      details.map(video => [video.videoId, video])
+    );
+
+    allVideos = allPlaylistItems
+      .map(item => {
+
+        const videoId = item.snippet.resourceId.videoId;
+        const detail = detailsMap.get(videoId);
+
+        if (
+          item.snippet.title === 'Private video' ||
+          item.snippet.title === 'Deleted video' ||
+          !detail
+        ) {
+          return null;
+        }
+
+        return {
+          id: videoId,
+          title: item.snippet.title,
+          description: item.snippet.description || '',
+          thumbnail:
+            item.snippet.thumbnails?.high?.url ||
+            item.snippet.thumbnails?.medium?.url ||
+            item.snippet.thumbnails?.default?.url,
+          views: Number(detail.viewCount || 0),
+          publishedAt: new Date(detail.uploadDate)
+        };
+
+      })
+      .filter(video => video && video.thumbnail);
+
+    // Sort newest first
+    allVideos.sort(
+      (a, b) => b.publishedAt - a.publishedAt
+    );
+
+    console.log('Total gallery videos:', allVideos.length);
+
+    console.log(
+      'Target video in gallery:',
+      allVideos.some(video => video.id === targetVideoId)
+    );
+
+    renderVideos(allVideos);
+
+  } catch (error) {
+    console.error('Error loading YouTube videos:', error);
+
+    playlistElement.innerHTML =
+      '<li>Unable to load videos. Please try again later.</li>';
+  }
+}
+
+
+ 
   // Fetch video details
   async function fetchVideoDetails(videoIds) {
 
