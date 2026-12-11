@@ -17,7 +17,7 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Christmas Sale! Get TWO FREE accessories ($140 value) with every bike! $100 off 2-Bike Orders",
+            "text": "Christmas Sale! Get TWO FREE accessories (up to $140 value) with every bike! $100 off 2-Bike Orders",
             "link": "shopify://pages/sale"
           }
         }
