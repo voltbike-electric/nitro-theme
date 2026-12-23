@@ -34,6 +34,7 @@
         },
         "slide_RhXNtc": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Bxoing-Day-Hero-1.jpg",
             "image_overlay_opacity": 0,
