@@ -32,6 +32,27 @@
             "color_scheme": "accent-1"
           }
         },
+        "slide_RhXNtc": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/boxing-day-hero-elegant-v2-pier-v7.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Boxing Day Sale",
+            "heading_size": "hxxl",
+            "subheading": "<strong>SAVE 50% ON APPAREL & VELOPHONE</strong>",
+            "slide_content": "<ul><li>Two FREE accessories with each bike. [up to C$140 value]</li><li>Save $100 when you purchase two ebikes</li><li>Save up to C$450 on select door-crashers</li><li>Big savings on Accessory Bundles</li></ul>",
+            "expiry_date": "Sale ends December 27th",
+            "button_label": "See All Deals",
+            "link": "shopify://pages/sale",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-left",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "accent-1"
+          }
+        },
         "slide_xCqMzc": {
           "type": "slide",
           "settings": {
@@ -91,35 +112,14 @@
             "text_alignment_mobile": "left",
             "color_scheme": "inverse"
           }
-        },
-        "slide_qFKx4G": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/slide-preowned-winter-02.jpg",
-            "image_overlay_opacity": 0,
-            "heading": "Pre-Owned VoltBikes",
-            "heading_size": "hxl",
-            "subheading": "<strong>Professionally Tuned-Up and Ready for a New Home</strong>",
-            "slide_content": "<ul><li>Excellent savings on quality used bikes</li><li>Tuned up at our Port Coquitlam HQ</li><li>Shipping available across Canada<br/><br/></li></ul>",
-            "expiry_date": "",
-            "button_label": "Shop Pre-Owned",
-            "link": "shopify://collections/pre-owned-electric-bicycles",
-            "button_style_secondary": false,
-            "show_text_box": false,
-            "box_align": "middle-left",
-            "text_alignment": "left",
-            "text_alignment_mobile": "left",
-            "color_scheme": "inverse"
-          }
         }
       },
       "block_order": [
         "slide_TgWykU",
+        "slide_RhXNtc",
         "slide_xCqMzc",
         "slide_C6cYzf",
-        "slide_NTKQ7B",
-        "slide_qFKx4G"
+        "slide_NTKQ7B"
       ],
       "custom_css": [
         "#Slide-template--28020300022072__slideshow_zKTVBD-1 h2 {color: #ffffff;}",
