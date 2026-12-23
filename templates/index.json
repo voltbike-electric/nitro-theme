@@ -34,9 +34,8 @@
         },
         "slide_RhXNtc": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Bxoing-Day-Hero-2.jpg",
+            "image": "shopify://shop_images/Bxoing-Day-Hero-3.jpg",
             "image_overlay_opacity": 0,
             "heading": "Boxing Day Sale",
             "heading_size": "hxxl",
