@@ -329,9 +329,9 @@
         "settings": {
           "background": "#ffffff",
           "background_gradient": "",
-          "text": "#fff9e2",
-          "button": "#ede6cd",
-          "button_label": "#da8621",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#000000",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
