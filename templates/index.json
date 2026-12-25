@@ -14,6 +14,7 @@
       "blocks": {
         "slide_TgWykU": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/slide_christmas_trio_1.jpg",
             "image_overlay_opacity": 0,
@@ -34,7 +35,6 @@
         },
         "slide_RhXNtc": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Bxoing-Day-Hero-4.jpg",
             "image_overlay_opacity": 0,
