@@ -15,14 +15,14 @@
         "slide_RhXNtc": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ny27-homepage-hero-with-text-1920x1080.jpg",
+            "image": "shopify://shop_images/ny27-homepage-hero-no-buttons-1920x1080.jpg",
             "image_overlay_opacity": 0,
             "heading": "",
             "heading_size": "hxxl",
             "subheading": "",
             "slide_content": "",
             "expiry_date": "",
-            "button_label": "",
+            "button_label": "Shop New Year Sale",
             "link": "shopify://pages/happy-new-year-sale",
             "button_style_secondary": false,
             "show_text_box": false,
