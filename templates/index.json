@@ -12,39 +12,18 @@
     "slideshow_zKTVBD": {
       "type": "slideshow",
       "blocks": {
-        "slide_TgWykU": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/slide_christmas_trio_1.jpg",
-            "image_overlay_opacity": 0,
-            "heading": "Christmas Sale",
-            "heading_size": "hxxl",
-            "subheading": "<strong>RIDE INTO THE HOLIDAYS</strong>",
-            "slide_content": "<ul><li>Two FREE accessories with each bike. [up to C$140 value]</li><li>Save $100 when you purchase two ebikes</li><li>Save up to C$450 on select door-crashers</li><li>Big savings on Accessory Bundles</li></ul>",
-            "expiry_date": "Sale ends December 27th",
-            "button_label": "See All Deals",
-            "link": "shopify://pages/sale",
-            "button_style_secondary": false,
-            "show_text_box": false,
-            "box_align": "middle-left",
-            "text_alignment": "left",
-            "text_alignment_mobile": "left",
-            "color_scheme": "accent-1"
-          }
-        },
         "slide_RhXNtc": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Bxoing-Day-Hero-4.jpg",
+            "image": "shopify://shop_images/ny27-homepage-hero-with-text-1920x1080.jpg",
             "image_overlay_opacity": 0,
-            "heading": "Boxing Day Sale",
+            "heading": "",
             "heading_size": "hxxl",
-            "subheading": "<strong>SAVE 50% ON APPAREL & VELOPHONE</strong>",
-            "slide_content": "<ul><li>Two FREE accessories with each bike. [up to C$140 value]</li><li>Save $100 when you purchase two ebikes</li><li>High-Quality VeloPhone holder is 50% off!</li><li>Hats, Hoodie, T-Shirts are now 50% off!</li></ul>",
-            "expiry_date": "Sale ends January 1st",
-            "button_label": "See All Deals",
-            "link": "shopify://pages/boxing-day-sale",
+            "subheading": "",
+            "slide_content": "",
+            "expiry_date": "",
+            "button_label": "",
+            "link": "shopify://pages/happy-new-year-sale",
             "button_style_secondary": false,
             "show_text_box": false,
             "box_align": "middle-left",
@@ -115,7 +94,6 @@
         }
       },
       "block_order": [
-        "slide_TgWykU",
         "slide_RhXNtc",
         "slide_xCqMzc",
         "slide_C6cYzf",
